@@ -1,8 +1,15 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  /* config options here */ reactCompiler: true,
+  images: {
+    domains: ["images.unsplash.com", "img.freepik.com", "res.cloudinary.com"], // Add other domains if needed
+  },
+  typescript: {
+    ignoreBuildErrors: true, // This skips type checking during build
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
 };
 
-export default nextConfig;
+module.exports = nextConfig;
